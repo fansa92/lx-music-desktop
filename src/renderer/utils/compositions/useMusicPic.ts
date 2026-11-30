@@ -38,7 +38,7 @@ const runNext = () => {
   }
 }
 
-const requestPic = (musicInfo: LX.Music.MusicInfo, listId?: string | null): Promise<string> => {
+const requestPic = async(musicInfo: LX.Music.MusicInfo, listId?: string | null): Promise<string> => {
   const id = musicInfo.id
   const existTask = taskCache.get(id)
   if (existTask) return existTask
