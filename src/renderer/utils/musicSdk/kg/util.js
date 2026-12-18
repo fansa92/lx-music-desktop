@@ -20,6 +20,19 @@ export const signatureParams = (params, platform = 'android', body = '') => {
 }
 
 /**
+ * 格式化酷狗图片地址：替换 {size} 占位符并把 http 升级为 https
+ * 酷狗接口返回的是形如 .../stdmusic/{size}/xxx.jpg 的模板 URL，
+ * 若不替换直接请求，服务器会静默返回默认黑胶占位图（HTTP 200，不易察觉）。
+ * @param {string} url 图片模板地址
+ * @param {number|string} size 目标尺寸，默认 480
+ * @returns {string} 可直接使用的图片地址
+ */
+export const formatKgImg = (url, size = 480) => {
+  if (!url) return ''
+  return url.replace('{size}', String(size)).replace(/^http:\/\//, 'https://')
+}
+
+/**
  * 创建一个适用于KG的Http请求
  * @param {*} url
  * @param {*} options

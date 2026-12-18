@@ -1,4 +1,5 @@
 import { httpFetch } from '../../request'
+import { formatKgImg } from './util'
 
 export default {
   getPic(songInfo) {
@@ -40,7 +41,10 @@ export default {
     return requestObj.promise.then(({ body }) => {
       if (body.error_code !== 0) return Promise.reject(new Error('图片获取失败'))
       let info = body.data[0].info
-      const img = info.imgsize ? info.image.replace('{size}', info.imgsize[0]) : info.image
+      // 强制替换 {size} 占位符：即使接口未返回 imgsize，也要用默认尺寸兜底，
+      // 否则带字面量 {size} 的 URL 会让酷狗静默返回默认黑胶占位图
+      const size = info.imgsize?.length ? info.imgsize[0] : 480
+      const img = formatKgImg(info.image, size)
       if (!img) return Promise.reject(new Error('Pic get failed'))
       return img
     })
